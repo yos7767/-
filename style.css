@@ -418,3 +418,19 @@ html {
     color: #70CFFF;
     margin: 10px;
 }
+#language-btn {
+    background: #70CFFF;
+    color: #172D50;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#language-btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
