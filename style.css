@@ -418,6 +418,146 @@ html {
     color: #70CFFF;
     margin: 10px;
 }
+
+/* ===== توافق مع كل الأجهزة ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    max-width: 1100px;
+    padding: 16px;
+    font-size: clamp(16px, 2.2vw, 20px);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* الساعة */
+#clock {
+    font-size: clamp(20px, 5vw, 30px);
+    margin: 20px 0;
+}
+
+/* التنقل: أزرار بحجم مناسب للمس */
+.navbar {
+    gap: 8px;
+}
+
+.navbar a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+}
+
+.navbar a:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* من أنا */
+.about-card h1 {
+    font-size: clamp(28px, 7vw, 40px);
+}
+
+.about-card h2 {
+    font-size: clamp(26px, 6vw, 35px);
+}
+
+.about-card p {
+    font-size: clamp(17px, 4vw, 22px);
+}
+
+/* الهوايات: شبكة تتكيف مع عرض الشاشة */
+.hobby-images {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.hobby-images > div {
+    width: auto;
+}
+
+.hobby-images img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.hobbies-card select {
+    width: 100%;
+    max-width: 320px;
+    min-height: 44px;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+#hobby-result {
+    font-size: clamp(16px, 4vw, 20px);
+}
+
+/* المواقع المفضلة */
+.website-list a {
+    width: calc(50% - 8px);
+    max-width: 160px;
+}
+
+/* المعرض */
+.photo {
+    flex: 1 1 160px;
+    max-width: 260px;
+    width: auto;
+}
+
+.photo img {
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 480px) {
+    .about-card,
+    .hobbies-card,
+    .websites-card,
+    .gallery-card {
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .hobby-images {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .hobby-images > div {
+        padding: 8px;
+    }
+
+    .gallery {
+        gap: 12px;
+    }
+}
+
+/* الشاشات الكبيرة */
+@media (min-width: 900px) {
+    body {
+        padding: 24px;
+    }
+
+    .hobby-images {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .photo {
+        flex: 0 1 240px;
+    }
+}
+
 #language-btn {
     background: #70CFFF;
     color: #172D50;
@@ -433,4 +573,25 @@ html {
 #language-btn:hover {
     background: white;
     transform: scale(1.1);
+}
+
+/* ظهور العناصر عند النزول */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    animation: none;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }

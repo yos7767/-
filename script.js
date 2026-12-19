@@ -149,3 +149,26 @@ select.addEventListener("change", function () {
     photo.alt = t.options[index + 1];
     photo.style.display = "block";
 });
+
+
+
+// ظهور العناصر تدريجياً عند النزول
+const revealItems = document.querySelectorAll(
+    "#clock, .about-card, .hobbies-card, .websites-card, .gallery-card, .photo"
+);
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach((item) => {
+        item.classList.add("reveal");
+        observer.observe(item);
+    });
+}
