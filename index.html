@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مرحبا بك في صفحتي</title>
+</head>
+<body style="background-color: lightyellow;￼">
+    <nav class="navbar">
+    <a href="#home">الرئيسية</a>
+    <a href="#anime">هواياتي</a>
+    <a href="#gallery">معرض الصور</a>
+    <a href="#favs">مواقعي المفضلة</a>
+</nav>
+  <div class="about-card" id="home">
+    <h1>من أنا؟</h1>
+    <p>أنا طالب أحب التقنية والألعاب والأنمي.</p>
+</div>
+
+<div class="hobbies-card" id="anime">
+
+    <h2>هواياتي</h2>
+    <p>لدي الكثير من الهوايات</p>
+
+ <div class="hobby-images">
+
+    <div>
+        <img src="yos.JPG">
+        <p>الأنمي</p>
+    </div>
+
+    <div>
+        <img src="IMG_4888.JPG">
+        <p>الألعاب</p>
+    </div>
+
+    <div>
+        <img src="Football">
+        <p>كرة القدم</p>
+    </div>
+
+    <div>
+        <img src="Swimming.JPG">
+        <p>السباحة</p>
+    </div>
+
+    <div>
+        <img src="Movie.JPG">
+        <p>الأفلام</p>
+    </div>
+
+    <div>
+        <img src="F1">
+        <p>فورمولا 1</p>
+    </div>
+
+</div>
+
+    <label>اختر هوايتك:</label>
+
+    <select id="hobby-select">
+        <option value="">اختر هواية</option>
+        <option>الأنمي</option>
+        <option>الألعاب</option>
+        <option>كرة القدم</option>
+        <option>السباحة</option>
+        <option>الأفلام</option>
+        <option>فورمولا 1</option>
+    </select>
+
+    <p id="hobby-result">ما اخترت هوايتك إلى الآن</p>
+
+    <img id="hobby-photo" src="yos.JPG" width="180" height="180">
+
+</div>
+<div class="websites-card" id="favs">
+
+    <h2 class="websites-title">مواقعي المفضلة</h2>
+    <p>هذه بعض المواقع اللي أحب أزورها</p>
+
+    <div class="website-list">
+
+        <a href="https://www.tiktok.com/ar/" target="_blank">
+            <img src="https://www.google.com/s2/favicons?domain=tiktok.com&sz=128">
+            <p>TikTok</p>
+        </a>
+
+        <a href="https://www.youtube.com" target="_blank">
+            <img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=128">
+            <p>YouTube</p>
+        </a>
+
+        <a href="https://www.instagram.com/?hl=ar" target="_blank">
+            <img src="https://www.google.com/s2/favicons?domain=instagram.com&sz=128">
+            <p>Instagram</p>
+        </a>
+
+        <a href="https://www.google.com" target="_blank">
+            <img src="https://www.google.com/s2/favicons?domain=google.com&sz=128">
+            <p>Google</p>
+        </a>
+
+    </div>
+</div>
+<div class="gallery-card" id="gallery">
+
+    <h2>معرض الصور</h2>
+    <p>مجموعة من الصور المفضلة عندي</p>
+
+    <div class="gallery">
+
+        <div class="photo">
+            <img src="anime.jpg">
+            <p>الأنمي</p>
+        </div>
+
+        <div class="photo">
+            <img src="game.jpg">
+            <p>الألعاب</p>
+        </div>
+
+        <div class="photo">
+            <img src="car.jpg">
+            <p>السيارات</p>
+        </div>
+
+    </div>
+
+</div>
+<div id="clock"></div>
+<script>
+function updateClock() {
+    let now = new Date();
+
+    document.getElementById("clock").innerHTML =
+    now.toLocaleDateString("ar-SA") + "<br>" +
+    now.toLocaleTimeString("ar-SA");
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+
+
+<script>
+const select = document.getElementById("hobby-select");
+const result = document.getElementById("hobby-result");
+const photo = document.getElementById("hobby-photo");
+
+const hobbyImages = {
+    "الأنمي": "yos.JPG",
+    "الألعاب": "IMG_4888.JPG",
+    "كرة القدم": "Football",
+    "السباحة": "Swimming.JPG",
+    "الأفلام": "Movie.JPG",
+    "فورمولا 1": "F1"
+};
+
+select.addEventListener("change", function() {
+    const hobby = this.value;
+
+    if (hobby === "") {
+        result.textContent = "ما اخترت هوايتك إلى الآن";
+        photo.style.display = "none";
+        return;
+    }
+
+    result.textContent = "هوايتك المختارة: " + hobby;
+    photo.src = hobbyImages[hobby];
+    photo.style.display = "block";
+});
+</script>
+
+</body>
+</html>

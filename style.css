@@ -1,0 +1,414 @@
+
+body {
+    font-family: -apple-system, system-ui, sans-serif;
+    font-size: 20px;
+    line-height: 1.5;
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+button:hover {
+    background-color: red;
+    cursor: pointer;
+}
+
+/* الساعة */
+#clock {
+    background-color: #172D50;
+    color: white;
+    font-size: 30px;
+    text-align: center;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 4px 10px gray;
+}
+
+/* معرض الصور */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: transform 0.4s ease;
+    animation: showImage 1s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+.gallery img:active {
+    transform: scale(0.9) rotate(5deg);
+    transition: 0.2s;
+}
+
+@keyframes showImage {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* العناوين */
+h2 {
+    animation: titleMove 1s ease;
+}
+
+@keyframes titleMove {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* التنقل */
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: rgba(23, 45, 80, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.navbar a:active {
+    color: #70CFFF;
+    transform: scale(0.9);
+}
+
+/* من أنا */
+.about-card {
+    background: linear-gradient(135deg, #172D50, #294D78);
+    color: white;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    text-align: center;
+    transition: 0.4s;
+    animation: cardEnter 1s ease-out;
+}
+
+.about-card h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    font-size: 22px;
+}
+
+.about-card:active {
+    transform: scale(0.97);
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* الهوايات */
+.hobbies-card {
+    background-color: #172D50;
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 25px 0;
+    animation: slideIn 1s ease;
+}
+
+.hobbies-card h2 {
+    color: white;
+    font-size: 30px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hobby-images {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    text-align: center;
+}
+
+.hobby-images > div {
+    background: #294D78;
+    color: white;
+    padding: 12px;
+    border-radius: 18px;
+    width: 150px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    animation: hobbyAppear 0.8s ease both;
+}
+
+.hobby-images img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 3px solid rgba(255,255,255,0.7);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: 0.4s;
+}
+
+.hobby-images img:active {
+    transform: scale(1.15) rotate(3deg);
+}
+
+.hobby-images > div:active {
+    transform: scale(0.95);
+}
+
+.hobby-images p {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.hobby-images > div:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.hobby-images > div:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.hobby-images > div:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.hobby-images > div:nth-child(5) {
+    animation-delay: 0.4s;
+}
+
+.hobby-images > div:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+@keyframes hobbyAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* اختيار الهواية */
+.hobbies-card select {
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 18px;
+    margin: 15px;
+}
+
+#hobby-result {
+    background-color: #294D78;
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    margin-top: 15px;
+    animation: hobbyPop 0.4s ease;
+}
+
+@keyframes hobbyPop {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#hobby-photo {
+    display: block;
+    margin: 20px auto;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+/* المواقع المفضلة */
+.websites-card {
+    background: #172D50;
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 25px 0;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.websites-card h2 {
+    color: white;
+    font-size: 30px;
+}
+
+.website-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.website-list a {
+    background: #294D78;
+    color: white;
+    text-decoration: none;
+    width: 130px;
+    padding: 15px;
+    border-radius: 15px;
+    box-sizing: border-box;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.website-list a span {
+    font-size: 35px;
+}
+
+.website-list a p {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.website-list a:active {
+    transform: scale(0.93);
+}
+.website-list img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 10px auto;
+}
+.website-list a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 150px;
+}
+
+.website-list a:active {
+    transform: scale(0.92);
+    background: #416B9E;
+}
+
+.website-list a img {
+    transition: transform 0.3s ease;
+}
+
+.website-list a:active img {
+    transform: rotate(8deg) scale(1.1);
+}
+.websites-title {
+    color: white;
+    font-size: 32px;
+    display: inline-block;
+    padding-bottom: 10px;
+    border-bottom: 4px solid #70CFFF;
+    margin-bottom: 20px;
+}
+.gallery-card {
+    background: #172D50;
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.gallery-card h2 {
+    color: white;
+    font-size: 32px;
+}
+
+.gallery-card > p {
+    color: #BFDFFF;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.photo {
+    background: #294D78;
+    padding: 12px;
+    border-radius: 18px;
+    width: 180px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.photo img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo p {
+    font-weight: bold;
+    margin-bottom: 0;
+}
