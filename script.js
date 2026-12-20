@@ -182,15 +182,16 @@ if (bgMusic) {
 
 
 
-// التحكم بمستوى الصوت
+// التحكم بمستوى صوت الموسيقى الخلفية
 if (volumeControl && bgMusic) {
+    function changeBackgroundVolume() {
+        bgMusic.volume = Number(volumeControl.value) / 100;
+    }
 
-    volumeControl.addEventListener("input", function () {
+    volumeControl.addEventListener("input", changeBackgroundVolume);
+    volumeControl.addEventListener("change", changeBackgroundVolume);
 
-        bgMusic.volume = this.value / 100;
-
-    });
-
+    changeBackgroundVolume();
 }
 
 
