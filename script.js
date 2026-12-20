@@ -147,23 +147,32 @@ function startBackgroundMusic() {
         bgMusic.play().catch(() => {});
     }
 }
-
-
-// إعداد الموسيقى الخلفية
+// تشغيل الموسيقى فقط أثناء فتح الموقع
 if (bgMusic) {
 
     bgMusic.volume = 0.15;
 
-    // محاولة التشغيل عند فتح الموقع
-    startBackgroundMusic();
+    document.addEventListener("visibilitychange", function () {
 
-    // إعادة المحاولة بعد أول تفاعل
-    document.addEventListener(
-        "pointerdown",
-        startBackgroundMusic,
-        { once: true }
-    );
+        if (document.hidden) {
+            bgMusic.pause();
+            musicPlayer.pause();
+        }
+
+    });
+
+    window.addEventListener("pagehide", function () {
+        bgMusic.pause();
+        musicPlayer.pause();
+    });
+
+    document.addEventListener("pointerdown", function () {
+        if (!document.hidden) {
+            startBackgroundMusic();
+        }
+    }, { once: true });
 }
+
 
 
 // التحكم بمستوى الصوت
