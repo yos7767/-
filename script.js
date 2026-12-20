@@ -54,7 +54,7 @@ const translations = {
         galleryDesc: "مجموعة من الصور المفضلة عندي",
         photos: ["الأنمي", "الألعاب", "السيارات"],
 
-        musicTitle: "أغنيتين مفضلة 🎵",
+        musicTitle: "أغنيتين مفضلة",
         musicSettingsTitle: "الموسيقى الخلفية",
         musicSettingsDesc: "تحكم بمستوى الصوت",
 
@@ -94,7 +94,7 @@ const translations = {
         galleryDesc: "A collection of my favorite pictures",
         photos: ["Anime", "Gaming", "Cars"],
 
-        musicTitle: "My Favorite Songs 🎵",
+        musicTitle: "My Favorite Songs",
         musicSettingsTitle: "Background Music",
         musicSettingsDesc: "Control the volume",
 
@@ -159,6 +159,13 @@ if (bgMusic) {
             musicPlayer.pause();
         }
 
+    });
+
+    // ترجع الموسيقى الخلفية إذا أوقفت الأغنية يدوياً
+    musicPlayer.addEventListener("pause", function () {
+        if (!musicPlayer.ended && !document.hidden && document.hasFocus()) {
+            startBackgroundMusic();
+        }
     });
 
     window.addEventListener("pagehide", function () {
