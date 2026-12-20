@@ -12,10 +12,30 @@
     <a href="#anime">هواياتي</a>
     <a href="#favs">مواقعي المفضلة</a>
     <a href="#gallery">معرض الصور</a>
+    <a href="#music">اغنيتين مفضلة</a>
     <button id="language-btn" onclick="changeLanguage()">
     English
 </button>
 </nav>
+<div class="music-settings">
+    <div class="music-info">
+        <span class="music-icon">♫</span>
+        <div>
+            <h3>الموسيقى الخلفية</h3>
+            <p>تحكم بمستوى الصوت</p>
+        </div>
+    </div>
+
+    <div class="volume-row">
+        <input type="range" id="bg-volume"
+               min="0" max="100" value="15">
+
+        <button id="bg-toggle"
+                onclick="toggleBackgroundMusic()">
+            إيقاف الصوت
+        </button>
+    </div>
+</div>
   <div class="about-card" id="home">
     <h1>من أنا؟</h1>
 <h2>يوسف حريب</h2>
@@ -132,6 +152,32 @@
     </div>
 
 </div>
+<div class="music-card" id="music">
+    <h2>أغنيتين مفضلة 🎵</h2>
+
+    <div class="music-list">
+
+        <button class="song-btn" onclick="playSong('song.mp3')">
+            <img src="avengers.jpg" alt="The Avengers">
+            <span>The Avengers</span>
+            <small>Alan Silvestri</small>
+        </button>
+
+        <button class="song-btn" onclick="playSong('song2.mp3')">
+            <img src="allcaps.jpg" alt="Madvillainy">
+            <span>All Caps</span>
+            <small>MF DOOM</small>
+        </button>
+
+    </div>
+
+    <audio id="music-player" controls></audio>
+</div>
+
+    <audio id="bg-music" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+</audio>
+    
 <div id="clock"></div>
 <script src="script.js"></script>
 
